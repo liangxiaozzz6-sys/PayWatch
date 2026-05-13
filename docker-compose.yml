@@ -1,0 +1,36 @@
+services:
+  paywatch:
+    build: .
+    container_name: paywatch-feishu
+    restart: unless-stopped
+    ports:
+      - "8333:8333"
+    env_file:
+      - .env
+    volumes:
+      - ./keys:/app/keys:ro
+      - ./logs:/app/logs
+      - ./memory/storage:/app/memory/storage
+    environment:
+      - TZ=Asia/Shanghai
+      - LIANLIAN_BASE_URL=http://lianlian-mock:8222/gateway/v2
+    depends_on:
+      lianlian-mock:
+        condition: service_healthy
+
+  lianlian-mock:
+    build: .
+    container_name: lianlian-mock
+    restart: unless-stopped
+    command: python -m lianlian_mock.server
+    ports:
+      - "8222:8222"
+    volumes:
+      - ./keys:/app/keys:ro
+    environment:
+      - TZ=Asia/Shanghai
+    healthcheck:
+      test: ["CMD", "python", "-c", "import httpx; httpx.get('http://localhost:8222/health').raise_for_status()"]
+      interval: 5s
+      timeout: 3s
+      retries: 3

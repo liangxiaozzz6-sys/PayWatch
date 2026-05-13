@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+venv/
+.venv/
+env/
+.env
+.env.local
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Sensitive data
+keys/*.pem
+keys/*.key
+!keys/.gitkeep
+
+# Runtime data
+logs/*.jsonl
+logs/*.log
+!logs/.gitkeep
+memory/storage/*.json
+!memory/storage/.gitkeep
+
+# Build/eval artifacts
+eval/report.json
+docs/test_results.json
+rendered-page.html
+*.html
+
+# OS
+.DS_Store
+Thumbs.db
